@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Opening Seettu...</title>
+</head>
+<body>
+  <script>
+    // Grab params from this page's URL
+    // https://yourname.github.io/seettu/chit?chitId=X&fileId=Y&folderId=Z
+    const params = new URLSearchParams(window.location.search);
+    const chitId   = params.get('chitId');
+    const fileId   = params.get('fileId');
+    const folderId = params.get('folderId');
+
+    // Build the custom scheme link
+    const deepLink = `seettu://chit?chitId=${chitId}&fileId=${fileId}&folderId=${folderId}`;
+
+    // Redirect to app
+    window.location.replace(deepLink);
+  </script>
+
+  <p>Opening Seettu app...</p>
+  <p>If nothing happens, make sure Seettu is installed.</p>
+</body>
+</html>
